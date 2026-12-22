@@ -1,0 +1,3 @@
+'GorensteinSymmetry.Challenge.allFieldsRefutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GSCAudit.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GSCAudit.larger' depends on axioms: [propext, Classical.choice, Quot.sound]

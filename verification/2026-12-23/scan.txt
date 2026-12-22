@@ -1,0 +1,3 @@
+project modules loaded=329, declarations=22668, generated unsafe ctorIdx=33, collected axioms=#[Quot.sound, Classical.choice, propext]
+roots=1, reachable=71748, project=17105, project modules=325, Stacks=8456, axioms=#[Quot.sound, Classical.choice, propext]
+roots=22668, reachable=77916, project=22668, project modules=325, Stacks=8465, axioms=#[Quot.sound, Classical.choice, propext]
