@@ -1,0 +1,4 @@
+{
+  "GorensteinSymmetry/DG/InternalHomTensorIso.lean": "AxiomMath/Stacks at 0fda22615cc667db43a1f335ab21abba659c976e (StacksFrontier/Algebra/DifferentialGraded/Module/InternalHomTensorIso.lean)",
+  "GorensteinSymmetry/DG/TensorComparison.lean": "AxiomMath/Stacks at 0fda22615cc667db43a1f335ab21abba659c976e (StacksFrontier/Algebra/DifferentialGraded/Module/DerivedTensorQuasiIsoDevissage.lean, StacksFrontier/Algebra/DifferentialGraded/Module/BimoduleFlipBalance.lean)"
+}

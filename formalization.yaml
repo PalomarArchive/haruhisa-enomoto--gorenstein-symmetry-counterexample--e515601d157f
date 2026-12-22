@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A counterexample to the Gorenstein symmetry conjecture over every field"
+  description: >-
+    This Lean 4 project proves Theorem A of Haruhisa Enomoto’s preprint
+    A counterexample to the Gorenstein symmetry conjecture (Hexagon 2612.01488v1).
+    For every field k there exists a finite-dimensional associative unital
+    k-algebra A whose left regular module has finite injective dimension
+    and whose right regular module has infinite injective dimension.
+    Thus the two finiteness conditions can differ even for finite-dimensional
+    algebras over a field, refuting Gorenstein symmetry for Artin algebras.
+  authors: ["Haruhisa Enomoto"]
+  responsible_maintainers: ["Haruhisa Enomoto"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.RT", "math.RA"]
+  msc2020: ["16E65", "16E10", "16E45", "16G10"]
+
+sources:
+  - title: "A counterexample to the Gorenstein symmetry conjecture"
+    authors: ["Haruhisa Enomoto"]
+    type: "paper"
+    location: "https://hexagonmath.org/2612.01488v1"
+    relationship: "formalizes"
+    note: >-
+      Theorem A in the introduction, repeated at the end of Section 7.
+      The proof follows the seventeen-vertex construction. Its correction
+      step in Section 3 is implemented with strict maps of dg modules.
+      The paper credits AI systems for discovery and writing, as explained
+      in its provenance statement and Section 8.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/AxiomMath/Stacks"
+    relationship: "adapts"
+    note: >-
+      The proof uses the Stacks Lean library at development commit
+      0fda22615cc667db43a1f335ab21abba659c976e (2026-12-05). Two local
+      modules adapt its internal Hom and derived tensor results to the
+      selected Mathlib revision. See VENDORED.md for the source files.
+
+status:
+  scope: >-
+    The all-fields refutation as stated in Challenge.lean, which uses only
+    Mathlib definitions: for every field k (in any universe), a
+    finite-dimensional k-algebra with finite left regular injective dimension
+    and infinite right regular injective dimension. The comparison excludes
+    Corollary B on little finitistic dimensions and the consequence for
+    commutative Artinian base rings. The sole deliberate placeholder
+    is the theorem in Challenge.lean, which the proof does not import.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "OpenAI Codex agent"]
+      framework: "Claude Code and Codex"
+      tool_setup: >-
+        AI coding agents working in a local Lean project with compiler
+        feedback and explicit axiom audits, under the author's direction. The
+        Challenge imports only Mathlib. The proof also uses AxiomMath/Stacks.
+      cost:
+        wall_time: "About three days for the initial proof (December 12–14, 2026), followed by review and refactoring"
+        spend_usd: "subscription-based"
+        hardware: "Local Linux workstation"
+      prompting_notes: >-
+        The author required an unconditional proof using only the standard
+        axioms and allowed proof routes that differ from the manuscript.
+  spend_usd: "subscription-based"
+  notes: >-
+    The formalization was written by AI coding agents under the author's
+    direction. Codex started the development, Claude Opus 5.5 completed
+    the proof, and Codex subsequently audited and refactored it.
+
+fidelity:
+  divergences: >-
+    The statement is the all-fields existence statement of the manuscript.
+    The field and the algebra live in one universe. The right regular module
+    is the left regular module over the opposite ring. Intermediate results
+    are proved in equivalent or more general forms and in places by different
+    routes. The theorem retains both conclusions for the same algebra.
+    The infinite right injective dimension rules out the zero algebra.
+    No additional mathematical hypothesis is imposed.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (initial proof, 2026-12-14)"]
+  notes: >-
+    No independent human review has been recorded. A separate Codex session
+    reviewed the initial Lean proof on December 14, 2026, checked its
+    mathematical statement, rebuilt the project and scanned all project
+    declarations for axiom dependencies. Subsequent refactoring postdates
+    that review. See verification/README.md for the release checks.
+
+alignment:
+  namespace: "GorensteinSymmetry"
+  statements:
+    - source: "A counterexample to the Gorenstein symmetry conjecture, Theorem A"
+      lean: "GorensteinSymmetry.Challenge.allFieldsRefutation"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean from GorensteinSymmetry.allFieldsRefutation in GorensteinSymmetry/MainTheorems.lean."
+
+acknowledgements: "Lean, Mathlib and the Stacks Lean project."
